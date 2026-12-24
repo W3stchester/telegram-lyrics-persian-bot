@@ -35,7 +35,7 @@ Persian translation. Send a song name or the audio file itself.
    `config.json` بگذار:
 
 ```bash
-git clone https://github.com/<your-username>/telegram-lyrics-persian-bot.git
+git clone https://github.com/W3stchester/telegram-lyrics-persian-bot.git
 cd telegram-lyrics-persian-bot
 cp config.example.json config.json   # شناسهٔ چت‌های مجاز را ویرایش کن
 export TELEGRAM_BOT_TOKEN="123456789:AA..."
