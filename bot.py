@@ -82,7 +82,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def call(method: str, payload: dict, credential: str, timeout: int = 60):
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+    if token.startswith("bot") and token[3:4].isdigit():
+        token = token[3:]  # tolerate the prefix; BotFather's token has none
     if token:  # standalone mode: plain BotFather token from the environment
         url = f"https://api.telegram.org/bot{token}/{method}"
     elif dynamic_credential_entry is not None:
@@ -355,7 +357,27 @@ def handle_callback(chat_id: int, callback: dict, state: dict) -> None:
             send(chat_id, "⏳ این گزینه‌ها قدیمی شدن؛ اسم آهنگ رو دوباره بفرست.", rich=True)
 
 
+def load_dotenv() -> None:
+    """Load KEY=VALUE pairs from a local .env file (standalone mode).
+
+    Existing environment variables win. The bot token goes in without
+    Telegram's "bot" prefix, exactly as BotFather gives it.
+    """
+    env_path = BASE_DIR / ".env"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and value and key not in os.environ:
+            os.environ[key] = value
+
+
 def main() -> None:
+    load_dotenv()
     config = load_json(CONFIG_PATH)
     allowed = set(config.get("allowed_chat_ids") or [])
     if config.get("owner_chat_id"):

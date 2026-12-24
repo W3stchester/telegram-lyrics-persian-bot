@@ -4,3 +4,4 @@ bot.log
 __pycache__/
 *.pyc
 demo_cache.json
+.env

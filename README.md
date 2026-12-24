@@ -38,8 +38,7 @@ Persian translation. Send a song name or the audio file itself.
 git clone https://github.com/W3stchester/telegram-lyrics-persian-bot.git
 cd telegram-lyrics-persian-bot
 cp config.example.json config.json   # شناسهٔ چت‌های مجاز را ویرایش کن
-export TELEGRAM_BOT_TOKEN="123456789:AA..."
-export GEMINI_API_KEY="..."
+cp .env.example .env                 # توکن ربات (بدون پیشوند bot) و کلید Gemini
 python3 bot.py
 ```
 
@@ -60,6 +59,8 @@ python3 bot.py
 - `lyrics_core.py` — جست‌وجو و رتبه‌بندی LRCLIB، شناسایی فایل، ترجمه
   (Gemini ← Google) و قالب‌بندی پیام.
 - `config.example.json` — نمونهٔ فهرست چت‌های مجاز.
+- `.env.example` — نمونهٔ توکن ربات و کلید Gemini (فایل واقعی `.env` در
+  گیت نادیده گرفته می‌شود).
 
 ## ⚠️ محدودیت‌ها / Limitations
 
