@@ -28,7 +28,7 @@ Persian translation. Send a song name or the audio file itself.
 
 پیش‌نیاز: Python 3.10+ (بدون هیچ کتابخانهٔ خارجی).
 
-1. در تلگرام با [@BotFather](https://t.me/BotFather) یک ربات بساز و
+1. در تلگرام با [BotFather](https://t.me/BotFather) یک ربات بساز و
    توکنش را بگیر.
 2. از [Google AI Studio](https://aistudio.google.com/apikey) یک کلید
    رایگان Gemini بگیر. (اختیاری است؛ بدون آن ترجمه با Google Translate
