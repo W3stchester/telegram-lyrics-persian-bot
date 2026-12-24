@@ -379,17 +379,24 @@ def load_dotenv() -> None:
 def main() -> None:
     load_dotenv()
     config = load_json(CONFIG_PATH)
-    allowed = set(config.get("allowed_chat_ids") or [])
-    if config.get("owner_chat_id"):
+    allowed = {
+        chat_id
+        for chat_id in (config.get("allowed_chat_ids") or [])
+        if isinstance(chat_id, int)
+    }
+    if isinstance(config.get("owner_chat_id"), int):
         allowed.add(config["owner_chat_id"])
-    if not allowed:
-        raise SystemExit("config.json needs allowed_chat_ids")
+    # No numeric chat ID in config -> open to everyone.
+    print(
+        "lyrics bot polling…"
+        + ("" if allowed else " (open to everyone)"),
+        flush=True,
+    )
     log_path = BASE_DIR / "bot.log"
     if log_path.exists() and log_path.stat().st_size > 512 * 1024:
         log_path.write_text("", encoding="utf-8")  # cap the log; keep nothing old
     state = load_json(STATE_PATH)
     offset = state.get("offset", 0)
-    print("lyrics bot polling…", flush=True)
     while True:
         try:
             updates = call(
@@ -417,8 +424,8 @@ def main() -> None:
                 chat_id = (message.get("chat") or {}).get("id")
             text = message.get("text")
             audio = message.get("audio") or message.get("document") or message.get("voice")
-            if chat_id not in allowed or not (text or audio or callback):
-                continue  # personal bot: everyone else is ignored
+            if (allowed and chat_id not in allowed) or not (text or audio or callback):
+                continue  # allowlist set: everyone else is ignored
             try:
                 if callback:
                     handle_callback(chat_id, callback, state)

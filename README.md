@@ -19,7 +19,9 @@ Persian translation. Send a song name or the audio file itself.
   می‌شود.
 - 🇮🇷 متن فارسی (از جمله فینگلیش) ترجمه نمی‌شود؛ تشخیص زبان در پرامپت
   Gemini است و فارسی از عربی جدا می‌شود.
-- 🔒 قفل روی فهرست مجاز (`config.json`)؛ بقیهٔ کاربران نادیده گرفته می‌شوند.
+- 🔒 اگر در `config.json` شناسهٔ عددی چت بگذاری، ربات فقط به همان‌ها جواب
+  می‌دهد؛ اگر هیچ شناسه‌ای نباشد (فهرست خالی یا بدون `config.json`)، همه
+  می‌توانند از ربات استفاده کنند.
 - 🗂 هیچ کشی روی دیسک نیست و فایل اضافی نگه داشته نمی‌شود.
 
 ## 🚀 راه‌اندازی / Setup
@@ -37,7 +39,7 @@ Persian translation. Send a song name or the audio file itself.
 ```bash
 git clone https://github.com/W3stchester/telegram-lyrics-persian-bot.git
 cd telegram-lyrics-persian-bot
-cp config.example.json config.json   # شناسهٔ چت‌های مجاز را ویرایش کن
+cp config.example.json config.json   # اختیاری: شناسهٔ چت‌های مجاز؛ خالی = همه
 cp .env.example .env                 # توکن ربات (بدون پیشوند bot) و کلید Gemini
 python3 bot.py
 ```
